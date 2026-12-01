@@ -1084,6 +1084,14 @@ label.f span.tctl .ampm button{text-transform:none}
   .lifetimes label.f input{width:100%}
 }
 .hide{display:none!important}
+
+/* footer layout (5.3): the note on its own row, then maker / legal / version on one tidy line */
+.foot-in{grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.foot-note{max-width:82ch;line-height:1.7}
+.foot .maker{gap:10px 22px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--inverse-ink-2) 35%,transparent)}
+.foot-maker{display:inline-flex;align-items:center;gap:11px}
+.foot .maker .build{margin-left:auto}
+@media(max-width:720px){.foot .maker{flex-direction:column;align-items:flex-start;gap:12px}.foot .maker .build{margin-left:0}}
 </style>
 </head>
 <body>
@@ -2497,10 +2505,10 @@ catch(e){document.documentElement.setAttribute("data-theme","light");}})();
 <div id="printsheet" aria-hidden="true"></div>
 
 <footer class="foot"><div class="wrap foot-in">
-  <span>Claude proposes the dates and <b style="color:var(--inverse-ink)">you confirm every one</b>. Anything an outline left blank is flagged, not invented. Instructors move dates — your course page stays the final word.<span id="storage-note"></span></span>
+  <span class="foot-note">Claude proposes the dates and <b style="color:var(--inverse-ink)">you confirm every one</b>. Anything an outline left blank is flagged, not invented. Instructors move dates — your course page stays the final word.<span id="storage-note"></span></span>
   <span class="maker">
-    <span class="by">Built by</span>
-    <span class="jxc-logo jxc-txt" role="img" aria-label="Altamar Digital Studio"><svg class="alt-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false" style="display:inline-block;height:1.15em;width:1.15em;vertical-align:-.22em;margin-right:.34em"><defs><clipPath id="altmsyllabusdeskc"><circle cx="256" cy="256" r="240"/></clipPath><mask id="altmsyllabusdeskm"><rect width="512" height="512" fill="#fff"/><path d="M32 368 q56 -48 112 0 t112 0 t112 0 t112 0" fill="none" stroke="#000" stroke-width="44" stroke-linecap="round"/></mask></defs><g clip-path="url(#altmsyllabusdeskc)"><rect width="512" height="512" fill="#CFEFF3"/><path d="M0 288 L0 232 L200 232 L248 168 L392 168 L432 224 L512 224 L512 288 Z" fill="#E1A23C"/><g mask="url(#altmsyllabusdeskm)"><rect y="288" width="512" height="224" fill="#12A9B8"/></g></g></svg>Altamar</span>
+    <span class="foot-maker"><span class="by">Built by</span>
+    <span class="jxc-logo jxc-txt" role="img" aria-label="Altamar Digital Studio"><svg class="alt-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false" style="display:inline-block;height:1.15em;width:1.15em;vertical-align:-.22em;margin-right:.34em"><defs><clipPath id="altmsyllabusdeskc"><circle cx="256" cy="256" r="240"/></clipPath><mask id="altmsyllabusdeskm"><rect width="512" height="512" fill="#fff"/><path d="M32 368 q56 -48 112 0 t112 0 t112 0 t112 0" fill="none" stroke="#000" stroke-width="44" stroke-linecap="round"/></mask></defs><g clip-path="url(#altmsyllabusdeskc)"><rect width="512" height="512" fill="#CFEFF3"/><path d="M0 288 L0 232 L200 232 L248 168 L392 168 L432 224 L512 224 L512 288 Z" fill="#E1A23C"/><g mask="url(#altmsyllabusdeskm)"><rect y="288" width="512" height="224" fill="#12A9B8"/></g></g></svg>Altamar</span></span>
     <a href="#rights" id="rightslink">&copy; <span class="r-year"></span> Altamar Digital Studio &middot; Legal &amp; privacy</a>
     <button type="button" class="build" id="buildstamp"></button>
   </span>
@@ -2508,11 +2516,12 @@ catch(e){document.documentElement.setAttribute("data-theme","light");}})();
 
 <script>
 "use strict";
-var BUILD={v:"5.2",date:"30 November 2026",year:2026};
+var BUILD={v:"5.3",date:"30 November 2026",year:2026};
 /* What each version changed, newest first. Kept in the page rather than in a file on a code
    host, because the person who wants it is the one who just watched the page refresh itself.
    Trim the tail past a dozen; nobody reads further back than that. */
 var WHATS_NEW=[
+  ["5.3", "<b>A tidier footer.</b> The note sits on its own row and the maker\u2019s mark, Legal &amp; privacy and the version line up underneath it, without the stray dot in front of the version. Nothing else changed."],
   ["5.2", "<b>A new maker\u2019s name: Altamar Digital Studio.</b> JohnsonX Labs is now Altamar Digital Studio, a registered business in Kamloops, BC. The mark at the foot of the page, the legal and privacy text and the contact address (altamardigitalstudio@gmail.com) have changed. Nothing else changed."],
   ["5.1","<b>A new maker\u2019s name.</b> JohnsonXCorp is now JohnsonX Labs. In British Columbia only an incorporated company may use \u201cCorp\u201d in its name, so the name at the foot of the page and in Legal &amp; privacy has changed. Nothing else did."],
   ["5.0","<b>Your classes are on the calendar.</b> A course that says when it meets \u2014 \u201cMon / Thu 1:00 \u2013 2:15 pm\u201d \u2014 now puts every meeting on your fortnight, your calendar, the day sheet and your exports, from the week of the first dated thing in the term to the last, skipping statutory holidays and the days the outline marks off. A dated row in the outline always wins over a generated one. A <b>Classes</b> chip hides them on the calendar, Settings hides them everywhere, a course whose line is wrong can hide or edit its own, and a course with no time can be given one on the Courses tab."],
@@ -6774,7 +6783,7 @@ function askOwner(){
 
 /* ===================== boot ===================== */
 var _bs=document.getElementById("buildstamp");
-_bs.textContent="· v"+BUILD.v+" · "+BUILD.date;
+_bs.textContent="v"+BUILD.v+" · "+BUILD.date;
 _bs.title=isOwner()?"What changed in this version":"This build";
 /* the year appears in several places and not all of them exist in every
    build — one missing span must never take the rest of the boot with it */
