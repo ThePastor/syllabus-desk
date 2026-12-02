@@ -1,6 +1,6 @@
 # Syllabus Desk
 
-### ▶︎ Open the app: **https://thepastor.github.io/syllabus-desk/**
+### ▶︎ Open the app: **https://altamar.studio/syllabus-desk/**
 
 *This repository is the source code. The link above is the actual working site.*
 
