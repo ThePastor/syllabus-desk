@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Course outlines in, one calendar out. Paste or upload your outlines and get every exam, quiz and deadline laid out week by week - exportable to Google or Apple Calendar.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F7F3EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F3F7EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F131B" media="(prefers-color-scheme: dark)">
 <meta name="author" content="Altamar Digital Studio">
 <meta name="copyright" content="Copyright (c) 2026 Anndy Johnson, operating as Altamar Digital Studio. All rights reserved.">
@@ -48,12 +48,12 @@
 <meta name="twitter:title" content="Syllabus Desk - your whole term, on one page">
 <meta name="twitter:description" content="Course outlines in, one calendar out. Every exam, quiz and deadline laid out week by week.">
 <meta name="twitter:image" content="https://thepastor.github.io/syllabus-desk/og-image.png">
-<style>html{background:#F7F3EA}html[data-theme="dark"]{background:#0F131B}
+<style>html{background:#F3F7EE}html[data-theme="dark"]{background:#0F131B}
 img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Syllabus Desk — turn your course outlines into one calendar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 :root{
   color-scheme:light;
@@ -1114,6 +1114,38 @@ label.f span.tctl .ampm button{text-transform:none}
 /* the shared Altamar footer strip */
 .foot { position: relative; border-top: 0; }
 .foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #12A9B8, #5CD3DB 45%, #E1A23C 55%, #7E8C5C); }
+
+/* ================= GREEN LEDGER (5.5) =================
+   Syllabus Desk's own look: ruled green ledger paper, bold black rules, mono figures, lime and
+   highlighter-yellow tags, today in yellow. The Altamar strip along the top edge and the footer
+   band are the parts shared with the other Altamar apps. Dark keeps its colours, with lime. */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:2147483000;pointer-events:none;background:linear-gradient(90deg,#12A9B8,#5CD3DB 45%,#E1A23C 55%,#7E8C5C)}
+:root:not([data-theme="dark"]){
+  --bg:#F3F7EE; --surface:#FFFFF6; --surface-2:#E9F0DE; --surface-3:#D6E2C4;
+  --ink:#1E2B16; --ink-2:#34452A; --ink-3:#475A3B; --line:#1E2B16; --line-soft:#C9D6B4;
+  --accent:#C4E538; --accent-deep:#3B6B12; --accent-soft:#EEF7C8; --accent-ink:#1E2B16;
+  --mint:#C4E538; --mint-deep:#4E6B1E; --mint-ink:#1E2B16;
+  --sky:#FFF3A3; --dot:#1E2B16; --shape:#D6E2C4;
+  --tint-1:#E9F0DE; --tint-2:#EEF7C8; --tint-3:#DDF1D0; --tint-4:#FFF3C2;
+  --inverse:#1E2B16; --inverse-ink:#FFFFF6; --inverse-ink-2:#A9B99A;
+  --shadow:0 24px 60px -30px rgba(30,43,22,.4);
+  --sd-today:#FFF7C2; --sd-today-ink:#6B5600; --sd-today-dot:#FFE14D; --sd-head:#E9F0DE;
+  --font-display:"IBM Plex Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;
+}
+:root:not([data-theme="dark"]) body{background-color:#F3F7EE;background-image:repeating-linear-gradient(180deg,transparent 0 27px,#DCE7CC 27px 28px)}
+:root:not([data-theme="dark"]) h1,:root:not([data-theme="dark"]) h2,:root:not([data-theme="dark"]) h3{font-weight:700}
+:root:not([data-theme="dark"]) .topbar{border-bottom:2px solid #1E2B16}
+:root:not([data-theme="dark"]) .hero h1 em{color:#1E2B16;background:#C4E538;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:root:not([data-theme="dark"]) .btn{border-radius:0}
+:root:not([data-theme="dark"]) .btn.primary,:root:not([data-theme="dark"]) .btn.upbtn{background:#C4E538;color:#1E2B16;border:2px solid #1E2B16;font-weight:600}
+:root:not([data-theme="dark"]) .btn.primary:hover,:root:not([data-theme="dark"]) .btn.upbtn:hover{background:#D7F25A;border-color:#1E2B16;color:#1E2B16}
+:root:not([data-theme="dark"]) .tab[aria-selected="true"]{border-bottom-color:#1E2B16;background:#C4E538}
+:root:not([data-theme="dark"]) .cell.today .n{color:#1E2B16;box-shadow:0 0 0 1.5px #1E2B16}
+:root:not([data-theme="dark"]) .load-strip::before{display:none}
+:root:not([data-theme="dark"]) ::selection{background:#FFE14D;color:#1E2B16}
+:root[data-theme="dark"]{--accent:#C4E538; --accent-deep:#D7F25A; --accent-soft:#252F17; --accent-ink:#141B0E; --font-display:"IBM Plex Sans","Helvetica Neue",Helvetica,Arial,sans-serif; --font-mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#C4E538; --accent-deep:#D7F25A; --accent-soft:#252F17; --accent-ink:#141B0E; --font-display:"IBM Plex Sans","Helvetica Neue",Helvetica,Arial,sans-serif; --font-mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;}}
 </style>
 </head>
 <body>
@@ -2538,11 +2570,12 @@ catch(e){document.documentElement.setAttribute("data-theme","light");}})();
 
 <script>
 "use strict";
-var BUILD={v:"5.4",date:"1 December 2026",year:2026};
+var BUILD={v:"5.5",date:"1 December 2026",year:2026};
 /* What each version changed, newest first. Kept in the page rather than in a file on a code
    host, because the person who wants it is the one who just watched the page refresh itself.
    Trim the tail past a dozen; nobody reads further back than that. */
 var WHATS_NEW=[
+  ["5.5", "<b>A look of its own: Green Ledger.</b> Ruled green ledger paper, bold black rules, mono figures, lime buttons and today in highlighter yellow. In dark mode, lime is now the accent. Your courses and dates are exactly as they were."],
   ["5.4", "<b>A new look: Day Planner.</b> The same ledger, now on warm sand paper: today glows sunrise gold, a soft tide runs behind the workload bars, sage joins the course colours, and the footer matches the other Altamar apps. Your courses and dates are exactly as they were."],
   ["5.3", "<b>A tidier footer.</b> The note sits on its own row and the maker\u2019s mark, Legal &amp; privacy and the version line up underneath it, without the stray dot in front of the version. Nothing else changed."],
   ["5.2", "<b>A new maker\u2019s name: Altamar Digital Studio.</b> JohnsonX Labs is now Altamar Digital Studio, a registered business in Kamloops, BC. The mark at the foot of the page, the legal and privacy text and the contact address (altamardigitalstudio@gmail.com) have changed. Nothing else changed."],
