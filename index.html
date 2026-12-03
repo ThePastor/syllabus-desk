@@ -1271,7 +1271,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:2
   }
 
   function signUp(name, email, role, pass) {
-    return api('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ email: email, password: pass, data: { name: name, role: role } }) })
+    return api('/auth/v1/signup?redirect_to=' + encodeURIComponent(location.origin + location.pathname), { method: 'POST', body: JSON.stringify({ email: email, password: pass, data: { name: name, role: role } }) })
       .then(function (d) {
         if (d && d.access_token) { store(fromToken(d)); SESS.user.name = name; SESS.user.role = role; store(SESS); writeRow(); emit(); return { signedIn: true }; }
         return { signedIn: false };
@@ -2991,11 +2991,12 @@ catch(e){document.documentElement.setAttribute("data-theme","light");}})();
 
 <script>
 "use strict";
-var BUILD={v:"5.6",date:"2 December 2026",year:2026};
+var BUILD={v:"5.7",date:"2 December 2026",year:2026};
 /* What each version changed, newest first. Kept in the page rather than in a file on a code
    host, because the person who wants it is the one who just watched the page refresh itself.
    Trim the tail past a dozen; nobody reads further back than that. */
 var WHATS_NEW=[
+  ["5.7", "<b>Moving to altamar.studio on Saturday, December 5, 2026: back up first.</b>"],
   ["5.6", "<b>One Altamar account.</b> Log in from the top bar with your email and a password, or with Google once it is switched on. New accounts ask for your name and whether you are a student or a professor. The same sign-in now works in Read Fast, UNI Made EZ and Vamos. Your existing account and saved term are exactly as they were."],
   ["5.5", "<b>A look of its own: Green Ledger.</b> Ruled green ledger paper, bold black rules, mono figures, lime buttons and today in highlighter yellow. In dark mode, lime is now the accent. Your courses and dates are exactly as they were."],
   ["5.4", "<b>A new look: Day Planner.</b> The same ledger, now on warm sand paper: today glows sunrise gold, a soft tide runs behind the workload bars, sage joins the course colours, and the footer matches the other Altamar apps. Your courses and dates are exactly as they were."],
@@ -6691,7 +6692,7 @@ function signOutLocal(){
 }
 
 function doSignUp(email,pass){
-  return sbFetch("/auth/v1/signup",{method:"POST",body:JSON.stringify({email:email,password:pass})},false)
+  return sbFetch("/auth/v1/signup?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:JSON.stringify({email:email,password:pass})},false)
     .then(function(d){
       if(d&&d.access_token){saveSession(d);return {signedIn:true};}
       return {signedIn:false,email:email};   /* confirmation is switched on */
@@ -7312,6 +7313,40 @@ if(window.claude&&window.claude.use){
     setTimeout(function(){URL.revokeObjectURL(u);a.remove();},900);res({status:"saved"});
   });}};
 }
+</script>
+<!-- Moving notice: shown only at the old address (thepastor.github.io), until the move on Saturday, December 5, 2026. -->
+<style>
+.mv-note{position:relative;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0;padding:12px 16px;
+  background:#fff3c4;color:#2b2200;border-bottom:2px solid #d9a900;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.mv-note p{margin:0;flex:1 1 320px;max-width:72ch}
+.mv-note b{font-weight:700}
+.mv-note .mv-acts{display:flex;gap:8px;flex-wrap:wrap}
+.mv-note button{font:inherit;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;border:2px solid #2b2200}
+.mv-note .mv-go{background:#2b2200;color:#fff}
+.mv-note .mv-later{background:transparent;color:#2b2200}
+.mv-note button:focus-visible{outline:3px solid #0050c8;outline-offset:2px}
+</style>
+<script>
+(function () {
+  if (location.hostname !== 'thepastor.github.io') return;
+  var KEY = 'altamar.moving.dismissed.syllabus-desk';
+  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+  function show() {
+    var box = document.createElement('div');
+    box.className = 'mv-note';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Moving notice');
+    box.innerHTML = '<p>' + "<b>Syllabus Desk is moving to altamar.studio/syllabus-desk on Saturday, December 5, 2026.</b> If you’re logged in, your term is saved in your account: just log in again at the new address. If not, it’s saved in this browser only, so it won’t come with it. Before then, open the <b>Export</b> tab and press <b>Export data</b>. At the new address, use <b>Import a data file</b>. The old address will send you to the new one." + '</p><div class="mv-acts">' + "<button type=\"button\" class=\"mv-go\">Open Export</button>" +
+      '<button type="button" class="mv-later">Not now</button></div>';
+    box.querySelector('.mv-go').addEventListener('click', function () { var t = document.querySelector('.tab[data-panel="p-export"]'); if (t) t.click(); var b = document.getElementById('exp-json'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center' }); });
+    box.querySelector('.mv-later').addEventListener('click', function () {
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      if (box.parentNode) box.parentNode.removeChild(box);
+    });
+    document.body.insertBefore(box, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+})();
 </script>
 </body>
 </html>
